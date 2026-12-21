@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saveetha Buddy — Student Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: "Instrument Sans", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen w-full flex overflow-hidden">
+    <!-- Full-bleed Enhanced Daylight SIMATS Engineering Campus Backdrop -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+      <img
+        src="../simats-campus-day.jpg"
+        alt="SIMATS Engineering circular white diamond-lattice building with royal-blue canopy and palm roundabout"
+        class="w-full h-full object-cover object-[50%_54%]"
+      >
+      <div class="absolute inset-0 bg-gradient-to-b from-sky-900/10 via-transparent to-slate-950/25"></div>
+    </div>
+
+    <!-- Collapsible Left Frosted-Glass Sidebar -->
+    <aside class="relative z-10 w-[268px] shrink-0 min-h-screen flex flex-col justify-between bg-white/80 backdrop-blur-2xl border-r border-white/60 shadow-lg p-gutter-md">
+      <div class="flex flex-col gap-gutter-md">
+        <!-- Brand Header: Strictly "Saveetha Buddy" -->
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary shadow-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            </div>
+            <span class="font-headline text-[21px] font-bold tracking-tight text-light-on-surface leading-none">Saveetha Buddy</span>
+          </div>
+          <button
+            type="button"
+            aria-label="Collapse sidebar"
+            class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container transition-colors"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">left_panel_close</span>
+          </button>
+        </div>
+
+        <!-- New Chat Button -->
+        <button
+          type="button"
+          class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-colors"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_comment</span>
+          <span>New Chat</span>
+        </button>
+
+        <!-- Chat History Search -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="sr-only">Search chat history</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+            <input
+              type="search"
+              placeholder="Search recent chats..."
+              class="w-full rounded-md border border-light-outline-variant/80 bg-white/90 pl-9 pr-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            >
+          </div>
+        </label>
+
+        <!-- Grouped Recent Chats -->
+        <nav aria-label="Recent chats" class="flex flex-col gap-gutter-md mt-gutter-xs">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-light-on-surface-variant">Today</span>
+            <a href="#chat-hostel" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container/90 text-light-on-surface font-body text-body-md hover:bg-light-surface-container-high transition-colors">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">chat_bubble</span>
+              <span class="truncate">Hostel AC block timings &amp; rules</span>
+            </a>
+            <a href="#chat-bus" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md text-light-on-surface-variant font-body text-body-md hover:bg-white/70 hover:text-light-on-surface transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_bus</span>
+              <span class="truncate">Tambaram 6:45 AM bus route</span>
+            </a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-light-on-surface-variant">Previous 7 Days</span>
+            <a href="#chat-exam" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md text-light-on-surface-variant font-body text-body-md hover:bg-white/70 hover:text-light-on-surface transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+              <span class="truncate">CSE R-2024 credit requirements</span>
+            </a>
+            <a href="#chat-library" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md text-light-on-surface-variant font-body text-body-md hover:bg-white/70 hover:text-light-on-surface transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_library</span>
+              <span class="truncate">Central Library weekend hours</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Quick Nav Links & Theme Toggle -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/60">
+        <a href="#directory" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md text-light-on-surface font-label text-label-lg hover:bg-white/75 transition-colors">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">explore</span>
+          <span>Campus Directory</span>
+        </a>
+        <a href="#tickets" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md text-light-on-surface font-label text-label-lg hover:bg-white/75 transition-colors">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">confirmation_number</span>
+          <span>My Tickets</span>
+        </a>
+        <a href="admin-console.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md text-light-on-surface font-label text-label-lg hover:bg-white/75 transition-colors">
+          <span class="material-symbols-outlined text-title-md text-light-tertiary" aria-hidden="true">admin_panel_settings</span>
+          <span>Admin Console</span>
+        </a>
+
+        <!-- Light/Dark Theme Toggle -->
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs mt-gutter-xs rounded-md bg-white/85 border border-light-outline-variant/60">
+          <span class="font-label text-label-sm text-light-on-surface">Appearance</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">light_mode</span>
+              <span>Light</span>
+            </button>
+            <a href="active-chat-dark.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">dark_mode</span>
+              <span>Dark</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="relative z-10 flex-1 flex flex-col justify-between min-h-screen px-gutter-xl py-gutter-md">
+      <!-- Top Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-tertiary-container/95 backdrop-blur-md border border-amber-200/80 shadow-sm">
+          <span class="material-symbols-outlined text-title-md text-light-tertiary" aria-hidden="true">info</span>
+          <span class="font-label text-label-sm text-light-on-tertiary-container">Independent Prototype — Not an official university service</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Campus Selector (fixed right padding for chevron) -->
+          <label class="inline-flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-full bg-white/90 backdrop-blur-xl border border-white/70 shadow-sm">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">location_city</span>
+            <select aria-label="Select campus" class="bg-transparent border-none py-0 pl-0 pr-7 font-label text-label-sm text-light-on-surface focus:ring-0 cursor-pointer">
+              <option>SIMATS Engineering (Thandalam)</option>
+              <option>Saveetha Dental College</option>
+              <option>Saveetha Medical College</option>
+            </select>
+          </label>
+
+          <!-- Language Selector Pills -->
+          <div role="group" aria-label="Language selector" class="inline-flex items-center gap-0.5 p-1 rounded-full bg-white/90 backdrop-blur-xl border border-white/70 shadow-sm">
+            <button type="button" aria-pressed="true" class="px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Auto</button>
+            <button type="button" aria-pressed="false" class="px-2.5 py-1 rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-sm">English</button>
+            <button type="button" aria-pressed="false" class="px-2.5 py-1 rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-sm">தமிழ்</button>
+            <button type="button" aria-pressed="false" class="px-2.5 py-1 rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-sm">తెలుగు</button>
+            <button type="button" aria-pressed="false" class="px-2.5 py-1 rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-sm">हिन्दी</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero positioned cleanly in upper sky zone so SIMATS ENGINEERING building & canopy shine unobstructed below -->
+      <section class="max-w-3xl w-full mx-auto flex flex-col items-center mt-2 mb-auto pt-4">
+        <div class="w-full max-w-2xl text-center rounded-xl bg-white/80 backdrop-blur-2xl border border-white/70 px-gutter-xl py-5 shadow-lg">
+          <h1 class="font-headline text-[42px] leading-[1.08] font-bold tracking-tight text-light-on-surface text-balance mb-1.5">
+            Your Campus. Your Language. Your Buddy.
+          </h1>
+          <p class="font-body text-[15px] leading-snug text-light-on-surface-variant max-w-xl mx-auto">
+            Ask anything about Saveetha University in English, தமிழ், తెలుగు, or हिन्दी — grounded in campus circulars with verified citations.
+          </p>
+        </div>
+      </section>
+
+      <!-- Bottom Dock: Compact 6-Category Prompt Strip + Multimodal Composer (keeps central campus building clearly open!) -->
+      <footer class="max-w-4xl w-full mx-auto flex flex-col gap-3 pb-1">
+        <!-- Compact frosted-glass prompt grid -->
+        <div class="w-full grid grid-cols-3 gap-2.5">
+          <a href="#prompt-admissions" class="flex items-start gap-2.5 rounded-lg bg-white/85 backdrop-blur-xl border border-white/70 px-3.5 py-2.5 hover:bg-white/95 hover:border-light-primary transition-all shadow-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-primary mt-0.5" aria-hidden="true">how_to_reg</span>
+            <div class="min-w-0">
+              <h2 class="font-title text-[14px] font-semibold text-light-on-surface leading-tight">Admissions</h2>
+              <p class="font-body text-[12px] text-light-on-surface-variant leading-snug truncate">Eligibility, counseling &amp; checklist</p>
+            </div>
+          </a>
+          <a href="#prompt-academics" class="flex items-start gap-2.5 rounded-lg bg-white/85 backdrop-blur-xl border border-white/70 px-3.5 py-2.5 hover:bg-white/95 hover:border-light-primary transition-all shadow-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-primary mt-0.5" aria-hidden="true">menu_book</span>
+            <div class="min-w-0">
+              <h2 class="font-title text-[14px] font-semibold text-light-on-surface leading-tight">Courses &amp; Academics</h2>
+              <p class="font-body text-[12px] text-light-on-surface-variant leading-snug truncate">Credits, flexi-learn &amp; exam rules</p>
+            </div>
+          </a>
+          <a href="#prompt-hostel" class="flex items-start gap-2.5 rounded-lg bg-white/85 backdrop-blur-xl border border-white/70 px-3.5 py-2.5 hover:bg-white/95 hover:border-light-primary transition-all shadow-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary mt-0.5" aria-hidden="true">apartment</span>
+            <div class="min-w-0">
+              <h2 class="font-title text-[14px] font-semibold text-light-on-surface leading-tight">Hostel</h2>
+              <p class="font-body text-[12px] text-light-on-surface-variant leading-snug truncate">Rooms, mess timings &amp; maintenance</p>
+            </div>
+          </a>
+          <a href="#prompt-transport" class="flex items-start gap-2.5 rounded-lg bg-white/85 backdrop-blur-xl border border-white/70 px-3.5 py-2.5 hover:bg-white/95 hover:border-light-primary transition-all shadow-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary mt-0.5" aria-hidden="true">directions_bus</span>
+            <div class="min-w-0">
+              <h2 class="font-title text-[14px] font-semibold text-light-on-surface leading-tight">Transport</h2>
+              <p class="font-body text-[12px] text-light-on-surface-variant leading-snug truncate">Chennai &amp; Kanchipuram bus routes</p>
+            </div>
+          </a>
+          <a href="#prompt-library" class="flex items-start gap-2.5 rounded-lg bg-white/85 backdrop-blur-xl border border-white/70 px-3.5 py-2.5 hover:bg-white/95 hover:border-light-primary transition-all shadow-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-primary mt-0.5" aria-hidden="true">local_library</span>
+            <div class="min-w-0">
+              <h2 class="font-title text-[14px] font-semibold text-light-on-surface leading-tight">Library</h2>
+              <p class="font-body text-[12px] text-light-on-surface-variant leading-snug truncate">Digital portal &amp; evening hours</p>
+            </div>
+          </a>
+          <a href="#prompt-placements" class="flex items-start gap-2.5 rounded-lg bg-white/85 backdrop-blur-xl border border-white/70 px-3.5 py-2.5 hover:bg-white/95 hover:border-light-primary transition-all shadow-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-tertiary mt-0.5" aria-hidden="true">work</span>
+            <div class="min-w-0">
+              <h2 class="font-title text-[14px] font-semibold text-light-on-surface leading-tight">Placements</h2>
+              <p class="font-body text-[12px] text-light-on-surface-variant leading-snug truncate">Training, eligibility &amp; placement cell</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Multimodal Composer -->
+        <form class="flex flex-col gap-2 rounded-xl bg-white/90 backdrop-blur-2xl border border-white/80 p-3.5 shadow-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <input
+              type="text"
+              aria-label="Ask Saveetha Buddy"
+              placeholder="Ask about SIMATS admissions, hostel, bus routes, or upload a campus circular..."
+              class="flex-1 bg-transparent border-none px-1.5 py-1 font-body text-[15px] text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0"
+            >
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/40">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">add_photo_alternate</span>
+                <span>Attach Image</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">mic</span>
+                <span>Voice Input</span>
+              </button>
+              <button type="button" aria-pressed="true" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+                <span>Audio Reply: On</span>
+              </button>
+            </div>
+            <button
+              type="submit"
+              class="shrink-0 inline-flex items-center gap-1.5 px-5 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors shadow-sm"
+            >
+              <span>Ask Buddy</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+            </button>
+          </div>
+        </form>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

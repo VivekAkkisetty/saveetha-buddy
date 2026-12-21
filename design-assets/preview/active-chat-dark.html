@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saveetha Buddy — Active Chat &amp; Evidence Drawer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: "Instrument Sans", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="relative min-h-screen w-full flex overflow-hidden">
+    <!-- Full-bleed Enhanced Blue-Hour Dusk SIMATS Engineering Campus Backdrop -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+      <img
+        src="../simats-campus-dusk.jpg"
+        alt="SIMATS Engineering circular white diamond-lattice building at blue-hour twilight with warm architectural uplighting"
+        class="w-full h-full object-cover object-[50%_54%]"
+      >
+      <div class="absolute inset-0 bg-gradient-to-b from-[#031427]/35 via-transparent to-[#031427]/45"></div>
+    </div>
+
+    <!-- Left Frosted-Glass Sidebar -->
+    <aside class="relative z-10 w-[252px] shrink-0 min-h-screen flex flex-col justify-between bg-[#07182B]/85 backdrop-blur-2xl border-r border-white/15 p-gutter-md">
+      <div class="flex flex-col gap-gutter-md">
+        <!-- Brand Header: Strictly "Saveetha Buddy" -->
+        <div class="flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs">
+          <div class="w-9 h-9 rounded-md bg-dark-primary-container flex items-center justify-center text-white shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+          </div>
+          <span class="font-headline text-[21px] font-bold tracking-tight text-white leading-none">Saveetha Buddy</span>
+        </div>
+
+        <button
+          type="button"
+          class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-dark-primary-container text-white font-label text-label-lg shadow-sm hover:bg-blue-600 transition-colors"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_comment</span>
+          <span>New Chat</span>
+        </button>
+
+        <nav aria-label="Recent chats" class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-dark-on-surface-variant">Active Thread</span>
+          <a href="#active" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md bg-white/10 text-white font-body text-body-md border border-white/10">
+            <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">chat_bubble</span>
+            <span class="truncate">Hostel B-412 AC repair</span>
+          </a>
+          <a href="#bus" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md text-dark-on-surface-variant font-body text-body-md hover:bg-white/5">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_bus</span>
+            <span class="truncate">Tambaram 6:45 AM bus route</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-white/15">
+        <a href="#directory" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md text-dark-on-surface font-label text-label-lg hover:bg-white/5">
+          <span class="material-symbols-outlined text-title-md text-dark-secondary" aria-hidden="true">explore</span>
+          <span>Campus Directory</span>
+        </a>
+        <a href="#tickets" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md text-dark-on-surface font-label text-label-lg hover:bg-white/5">
+          <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">confirmation_number</span>
+          <span>My Tickets</span>
+        </a>
+        <a href="admin-console.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md text-dark-on-surface font-label text-label-lg hover:bg-white/5">
+          <span class="material-symbols-outlined text-title-md text-dark-tertiary" aria-hidden="true">admin_panel_settings</span>
+          <span>Admin Console</span>
+        </a>
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs mt-gutter-xs rounded-md bg-white/5 border border-white/10">
+          <span class="font-label text-label-sm text-dark-on-surface">Appearance</span>
+          <div class="flex items-center gap-gutter-xs">
+            <a href="student-home-light.html" class="inline-flex items-center gap-gutter-xs px-2 py-1 rounded-sm text-dark-on-surface-variant hover:bg-white/10 font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">light_mode</span>
+              <span>Light</span>
+            </a>
+            <button type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-2 py-1 rounded-sm bg-dark-primary-container text-white font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">dark_mode</span>
+              <span>Dark</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Active Chat Column -->
+    <main class="relative z-10 flex-1 flex flex-col justify-between min-h-screen px-gutter-lg py-gutter-md gap-3">
+      <!-- Top Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-950/85 backdrop-blur-md border border-amber-500/30">
+            <span class="material-symbols-outlined text-[15px] text-amber-300" aria-hidden="true">info</span>
+            <span class="font-label text-[11px] font-medium text-amber-100">Independent Prototype — Not an official university service</span>
+          </div>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0A1E35]/85 backdrop-blur-xl border border-white/15 hover:border-teal-400/50 transition-colors">
+            <span class="material-symbols-outlined text-[15px] text-dark-secondary" aria-hidden="true">map</span>
+            <span class="font-label text-[11px] text-white">Campus Map · OpenStreetMap</span>
+          </button>
+        </div>
+
+        <div role="group" aria-label="Language selector" class="inline-flex items-center gap-0.5 p-1 rounded-full bg-[#0A1E35]/85 backdrop-blur-xl border border-white/15">
+          <button type="button" class="px-2.5 py-0.5 rounded-full text-dark-on-surface-variant font-label text-[12px]">Auto</button>
+          <button type="button" class="px-2.5 py-0.5 rounded-full text-dark-on-surface-variant font-label text-[12px]">English</button>
+          <button type="button" aria-pressed="true" class="px-2.5 py-0.5 rounded-full bg-dark-primary-container text-white font-label text-[12px]">தமிழ்</button>
+          <button type="button" class="px-2.5 py-0.5 rounded-full text-dark-on-surface-variant font-label text-[12px]">తెలుగు</button>
+          <button type="button" class="px-2.5 py-0.5 rounded-full text-dark-on-surface-variant font-label text-[12px]">हिन्दी</button>
+        </div>
+      </header>
+
+      <!-- Conversation Thread -->
+      <section class="flex-1 flex flex-col gap-3 max-w-3xl w-full mx-auto pt-1">
+        <!-- Bilingual Student Query -->
+        <div class="self-end max-w-xl flex flex-col items-end gap-1">
+          <div class="rounded-xl bg-dark-primary-container/95 backdrop-blur-xl text-white px-4 py-3 shadow-lg border border-blue-400/30">
+            <div class="inline-flex items-center gap-1.5 mb-1.5 px-2.5 py-1 rounded-md bg-white/15">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">image</span>
+              <span class="font-mono text-[11px]">IMG_B412_AC_Thermostat.jpg</span>
+            </div>
+            <p class="font-body text-[14px] leading-relaxed">
+              Hostel AC block maintenance request — என் அறை எண் B-412 AC வேலை செய்யவில்லை, யாரை தொடர்பு கொள்ள வேண்டும்?
+            </p>
+          </div>
+          <span class="font-label text-[11px] text-dark-on-surface-variant bg-[#07182B]/80 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/10">You · Tamil + English · 10:42 AM</span>
+        </div>
+
+        <!-- Grounded Answer Card -->
+        <article class="rounded-xl bg-[#0A1E35]/85 backdrop-blur-2xl border border-white/15 p-4 shadow-xl flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[17px] text-dark-secondary" aria-hidden="true">verified</span>
+              <span class="font-label text-[12px] text-dark-secondary">Grounded in 2 Official Sources</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/10 text-white font-label text-[12px] hover:bg-white/15">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">volume_up</span>
+                <span>Listen</span>
+              </button>
+              <button type="button" aria-label="Copy" class="w-7 h-7 rounded-md flex items-center justify-center text-dark-on-surface-variant hover:bg-white/10">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+              </button>
+              <button type="button" aria-label="Thumbs up" class="w-7 h-7 rounded-md flex items-center justify-center text-dark-on-surface-variant hover:bg-white/10">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">thumb_up</span>
+              </button>
+              <button type="button" aria-label="Thumbs down" class="w-7 h-7 rounded-md flex items-center justify-center text-dark-on-surface-variant hover:bg-white/10">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">thumb_down</span>
+              </button>
+            </div>
+          </div>
+          <p class="font-body text-[14px] leading-relaxed text-slate-100">
+            வணக்கம்! உங்கள் அறை <strong>B-412</strong> AC பழுதுபார்க்க, SIMATS Engineering Hostel Maintenance Desk-இல் புகார் பதிவு செய்யலாம்.
+            <button type="button" class="inline-flex items-center px-1.5 rounded-full bg-dark-primary text-dark-on-primary font-mono text-[11px] font-semibold mx-0.5">[1]</button>
+            AC மற்றும் மின்சாரப் பராமரிப்பு கோரிக்கைகள் பொதுவாக 24 மணி நேரத்திற்குள் (8:00 AM – 6:00 PM) சரிசெய்யப்படும்.
+            <button type="button" class="inline-flex items-center px-1.5 rounded-full bg-dark-secondary text-dark-on-secondary font-mono text-[11px] font-semibold mx-0.5">[2]</button>
+          </p>
+          <p class="font-body text-[13px] text-slate-300">
+            For urgent after-hours issues in Block B, contact the Resident Warden Desk on the ground floor or confirm the support ticket below.
+          </p>
+        </article>
+
+        <!-- Inline Support Ticket Confirmation Card -->
+        <article class="rounded-xl bg-[#0F263F]/90 backdrop-blur-2xl border border-amber-400/25 p-4 shadow-xl">
+          <header class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-title-lg text-amber-300" aria-hidden="true">confirmation_number</span>
+              <h2 class="font-title text-[16px] font-semibold text-white">Support Ticket Confirmation</h2>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-950/90 border border-amber-500/30 text-amber-200 font-label text-[11px]">Demo Department</span>
+          </header>
+          <div class="grid grid-cols-2 gap-3 mb-3 text-[13px]">
+            <div>
+              <span class="font-label text-[11px] text-slate-400 block">Issue Summary</span>
+              <span class="text-white">Hostel Block B, Room 412 — AC cooling failure</span>
+            </div>
+            <div>
+              <span class="font-label text-[11px] text-slate-400 block">Category</span>
+              <span class="text-white">Hostel Maintenance (Photo Attached)</span>
+            </div>
+          </div>
+          <footer class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-label text-[11px] text-slate-300">Review before creating — tickets are never auto-submitted.</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="px-3.5 py-1.5 rounded-md border border-white/20 text-white font-label text-[13px] hover:bg-white/10">Edit Details</button>
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-dark-primary-container text-white font-label text-[13px] shadow-sm hover:bg-blue-600">Confirm &amp; Create Ticket</button>
+            </div>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Bottom Compact Composer (Leaves lower roundabout & canopy glowing cleanly below card) -->
+      <footer class="max-w-3xl w-full mx-auto">
+        <div class="flex items-center gap-2 rounded-xl bg-[#0A1E35]/90 backdrop-blur-2xl border border-white/15 px-3 py-2 shadow-xl">
+          <button type="button" aria-label="Attach image" class="w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:bg-white/10">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_photo_alternate</span>
+          </button>
+          <button type="button" aria-label="Voice input" class="w-9 h-9 rounded-full flex items-center justify-center text-dark-secondary hover:bg-white/10">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
+          </button>
+          <input type="text" placeholder="Ask a follow-up in Tamil, Telugu, Hindi, or English..." class="flex-1 bg-transparent border-none font-body text-[14px] text-white placeholder:text-slate-400 focus:ring-0">
+          <button type="button" class="px-4 py-1.5 rounded-md bg-dark-primary-container text-white font-label text-label-lg hover:bg-blue-600">Send</button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Right Slide-Over Source Evidence Drawer (clean URL truncation!) -->
+    <aside aria-label="Source Evidence Drawer" class="relative z-10 w-[348px] shrink-0 min-h-screen flex flex-col justify-between bg-[#07182B]/90 backdrop-blur-2xl border-l border-white/15 p-5">
+      <div class="flex flex-col gap-4">
+        <header class="flex items-center justify-between gap-2 pb-3 border-b border-white/15">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-title-lg text-dark-secondary" aria-hidden="true">fact_check</span>
+            <h2 class="font-headline text-[19px] font-bold text-white">Source Evidence [1]</h2>
+          </div>
+          <button type="button" aria-label="Close drawer" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:bg-white/10">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="flex flex-col gap-3 rounded-lg bg-white/5 p-3.5 border border-white/10">
+          <div>
+            <span class="font-label text-[11px] text-slate-400 block mb-0.5">Document Title</span>
+            <span class="font-title text-[15px] font-semibold text-white leading-snug">SIMATS Hostel &amp; Residential Handbook 2026</span>
+          </div>
+          <div>
+            <span class="font-label text-[11px] text-slate-400 block mb-0.5">Official URL</span>
+            <span class="font-mono text-[12px] text-dark-primary block truncate" title="https://www.saveetha.com/campus-life/hostel">https://www.saveetha.com/campus-life/hostel</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div>
+              <span class="font-label text-[11px] text-slate-400 block">Page</span>
+              <span class="font-mono text-[12px] text-white">Page 14</span>
+            </div>
+            <div>
+              <span class="font-label text-[11px] text-slate-400 block">Campus</span>
+              <span class="font-label text-[12px] text-dark-secondary">Thandalam</span>
+            </div>
+            <div>
+              <span class="font-label text-[11px] text-slate-400 block">Retrieved</span>
+              <span class="font-mono text-[12px] text-white">20 Dec 26</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-[12px] text-slate-300">Highlighted Matching Excerpt</span>
+          <blockquote class="rounded-lg bg-white/5 border border-teal-400/25 p-3.5 font-body text-[13px] leading-relaxed text-slate-200">
+            &ldquo;&hellip;For air-conditioning or electrical faults in <mark class="bg-teal-500/30 text-teal-100 rounded px-1">Engineering Hostel Blocks A, B, and C</mark>, students may log a maintenance request at the Block Warden Desk. Standard resolution SLA is <mark class="bg-teal-500/30 text-teal-100 rounded px-1">within 24 hours (8:00 AM – 6:00 PM)</mark>.&rdquo;
+          </blockquote>
+        </div>
+
+        <button type="button" class="flex items-center justify-between gap-2 rounded-lg bg-white/5 border border-white/10 px-3.5 py-2.5 text-left hover:bg-white/10 transition-colors">
+          <span class="font-mono text-[11px] text-slate-200 truncate">[2] Maintenance_SLA_Circular_2026.pdf · p. 2</span>
+          <span class="material-symbols-outlined text-[16px] text-slate-400" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+
+      <a href="#open-source" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-dark-primary-container text-white font-label text-label-lg hover:bg-blue-600 shadow-sm">
+        <span>Open Official Source</span>
+        <span class="material-symbols-outlined text-[17px]" aria-hidden="true">open_in_new</span>
+      </a>
+    </aside>
+  </div>
+</body>
+</html>

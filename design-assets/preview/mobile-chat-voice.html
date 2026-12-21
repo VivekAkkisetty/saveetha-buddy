@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saveetha Buddy — Mobile Chat &amp; Voice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: "Instrument Sans", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-900 font-body antialiased flex items-center justify-center min-h-screen">
+  <!-- Clean 390x844 Mobile Frame using the EXACT enhanced SIMATS Engineering Daylight Backdrop -->
+  <div class="relative w-[390px] h-[844px] flex flex-col justify-between overflow-hidden shadow-2xl bg-light-surface">
+    <!-- Exact Enhanced Real Campus Backdrop (not cropped weirdly — full circular building + canopy framed in center!) -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+      <img
+        src="../simats-campus-day.jpg"
+        alt="Enhanced SIMATS Engineering circular white diamond-lattice building with royal-blue canopy"
+        class="w-full h-full object-cover object-[50%_46%]"
+      >
+      <!-- Subtle airy gradients ONLY at top bar and bottom sheet so the real campus building stays razor sharp & authentic in the middle -->
+      <div class="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-white/75 via-sky-50/35 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-white/85 via-white/35 to-transparent"></div>
+    </div>
+
+    <!-- Floating Compact Header -->
+    <header class="relative z-10 px-3.5 pt-3 pb-2 flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2 rounded-full bg-white/85 backdrop-blur-xl border border-white/80 shadow-md px-2.5 py-1.5">
+        <div class="flex items-center gap-2">
+          <button type="button" aria-label="Open menu" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="w-7 h-7 rounded-md bg-light-primary flex items-center justify-center text-white shadow-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+          </div>
+          <!-- Strictly "Saveetha Buddy" — no "Pro" or "RAG" -->
+          <span class="font-headline text-[19px] font-bold tracking-tight text-light-on-surface leading-none">Saveetha Buddy</span>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <label class="inline-flex items-center gap-1 pl-2 pr-1 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant/50">
+            <span class="material-symbols-outlined text-[15px] text-light-primary" aria-hidden="true">translate</span>
+            <select aria-label="Select language" class="bg-transparent border-none p-0 pr-5 font-label text-[12px] font-semibold text-light-on-surface focus:ring-0">
+              <option>Auto</option>
+              <option>EN</option>
+              <option selected>தமிழ்</option>
+              <option>తెలుగు</option>
+              <option>हिन्दी</option>
+            </select>
+          </label>
+          <a href="active-chat-dark.html" aria-label="Switch to dark mode" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Slim Prototype Pill -->
+      <div class="self-center inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50/90 backdrop-blur-md border border-amber-200/80 shadow-sm">
+        <span class="material-symbols-outlined text-[13px] text-light-tertiary" aria-hidden="true">info</span>
+        <span class="font-label text-[10.5px] font-medium text-light-on-tertiary-container">Independent Prototype — Not official</span>
+      </div>
+    </header>
+
+    <!-- Upper Conversation Stack (kept airy above the SIMATS building so facade & royal-blue canopy stay completely clear!) -->
+    <main class="relative z-10 flex-1 flex flex-col justify-start gap-2.5 px-3.5 pt-2">
+      <!-- User Query Bubble -->
+      <div class="self-end max-w-[82%] rounded-2xl rounded-tr-sm bg-light-primary/95 backdrop-blur-md text-white px-3.5 py-2.5 shadow-md">
+        <p class="font-body text-[13px] leading-snug">
+          Tambaram bus route 14 morning pickup time என்ன?
+        </p>
+      </div>
+
+      <!-- Compact Grounded Answer Card -->
+      <article class="max-w-[92%] rounded-2xl rounded-tl-sm bg-white/90 backdrop-blur-2xl border border-white/90 px-3.5 py-2.5 shadow-lg flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1 font-label text-[11px] font-semibold text-light-secondary">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+            Verified · Transport
+          </span>
+          <button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-[11px]">
+            <span class="material-symbols-outlined text-[13px]" aria-hidden="true">volume_up</span>
+            Listen
+          </button>
+        </div>
+        <p class="font-body text-[13px] leading-snug text-light-on-surface">
+          Route 14 (Tambaram Sanatorium) departs at <strong>6:45 AM</strong> and reaches SIMATS Thandalam by 7:55 AM.
+          <button type="button" class="inline-flex items-center px-1.5 rounded-full bg-light-primary text-white font-mono text-[10px] font-semibold ml-0.5">[1]</button>
+        </p>
+        <div class="flex items-center gap-1 pt-1 border-t border-light-outline-variant/40 text-[10.5px] text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[13px]" aria-hidden="true">description</span>
+          <span class="truncate">Transport_Routes_Chennai_2026.pdf · p. 4</span>
+        </div>
+      </article>
+
+      <!-- Open window space here purposefully reveals the crisp SIMATS ENGINEERING building, lattice facade, canopy & roundabout! -->
+    </main>
+
+    <!-- Bottom Floating Voice & Multimodal Sheet -->
+    <footer class="relative z-10 rounded-t-[24px] bg-white/90 backdrop-blur-2xl border-t border-white/90 px-3.5 pt-3 pb-4 shadow-[0_-10px_30px_rgba(11,28,48,0.12)] flex flex-col gap-2.5">
+      <!-- Drag Handle -->
+      <div class="w-10 h-1 rounded-full bg-slate-300/90 mx-auto -mt-1 mb-0.5"></div>
+
+      <!-- Voice Status + Controls -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <span class="inline-flex items-center gap-[2px] h-4" aria-hidden="true">
+            <span class="w-0.5 h-2 bg-light-secondary rounded-full"></span>
+            <span class="w-0.5 h-4 bg-light-secondary rounded-full"></span>
+            <span class="w-0.5 h-2.5 bg-light-secondary rounded-full"></span>
+            <span class="w-0.5 h-3.5 bg-light-secondary rounded-full"></span>
+          </span>
+          <span class="font-label text-[11.5px] font-semibold text-light-secondary">Review or edit before sending</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-light-surface-container-low text-light-on-surface font-label text-[11px] hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[13px]" aria-hidden="true">refresh</span>
+            Retry
+          </button>
+          <button type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-light-error-container text-light-on-error-container font-label text-[11px]">
+            <span class="material-symbols-outlined text-[13px]" aria-hidden="true">stop_circle</span>
+            Stop
+          </button>
+        </div>
+      </div>
+
+      <!-- Editable Voice Transcript Box -->
+      <textarea
+        rows="2"
+        aria-label="Editable voice transcript"
+        class="w-full rounded-xl border border-light-primary/60 bg-light-surface-container-low/80 px-3 py-2 font-body text-[13.5px] leading-snug text-light-on-surface focus:ring-1 focus:ring-light-primary focus:border-light-primary resize-none"
+      >Central Library-la weekend hours eppo varai irukkum?</textarea>
+
+      <!-- Thumb-friendly Action Row -->
+      <div class="flex items-center gap-2">
+        <button type="button" aria-label="Attach image" class="w-10 h-10 shrink-0 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_photo_alternate</span>
+        </button>
+        <button type="button" aria-label="Microphone" class="w-10 h-10 shrink-0 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+        </button>
+        <button type="button" class="flex-1 h-10 inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-white font-label text-[13.5px] font-semibold shadow-md hover:bg-light-primary-container">
+          <span>Send</span>
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_upward</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

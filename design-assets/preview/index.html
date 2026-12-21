@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saveetha Buddy — Interactive UI Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex flex-col">
+  <header class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 bg-slate-900 border-b border-white/10">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold">S</div>
+      <span class="font-semibold text-base tracking-tight">Saveetha Buddy</span>
+      <span class="text-xs text-slate-400">· Interactive UI Preview (Real Campus Backdrops)</span>
+    </div>
+    <nav class="flex flex-wrap gap-1.5" aria-label="Screen switcher">
+      <button onclick="show('student-home-light.html', this)" class="tab px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 text-white">Student Home (Day)</button>
+      <button onclick="show('active-chat-dark.html', this)" class="tab px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-slate-200 hover:bg-white/20">Active Chat (Dusk)</button>
+      <button onclick="show('mobile-chat-voice.html', this)" class="tab px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-slate-200 hover:bg-white/20">Mobile &amp; Voice (Day)</button>
+      <button onclick="show('admin-console.html', this)" class="tab px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-slate-200 hover:bg-white/20">Admin Console (Day)</button>
+    </nav>
+  </header>
+  <iframe id="frame" src="student-home-light.html" class="flex-1 w-full border-0 bg-slate-900" title="Saveetha Buddy screen preview"></iframe>
+  <script>
+    function show(url, btn) {
+      document.getElementById('frame').src = url;
+      document.querySelectorAll('.tab').forEach(b => {
+        b.className = 'tab px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-slate-200 hover:bg-white/20';
+      });
+      btn.className = 'tab px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 text-white';
+    }
+  </script>
+</body>
+</html>

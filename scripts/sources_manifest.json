@@ -1,0 +1,180 @@
+{
+  "description": "Verified public official seed URLs for Saveetha Buddy Phase 02 collection. Zero private portals or personal data.",
+  "sources": [
+    {
+      "url": "https://simatsengineering.com/admissions",
+      "title": "SIMATS Engineering — Admissions",
+      "campus": "SIMATS Engineering",
+      "category": "admissions",
+      "type": "html"
+    },
+    {
+      "url": "https://simatsengineering.com/courses-offered",
+      "title": "SIMATS Engineering — Programs Offered",
+      "campus": "SIMATS Engineering",
+      "category": "courses",
+      "type": "html"
+    },
+    {
+      "url": "https://simatsengineering.com/computer",
+      "title": "SIMATS Engineering — CSE Department",
+      "campus": "SIMATS Engineering",
+      "category": "academics",
+      "type": "html"
+    },
+    {
+      "url": "https://simatsengineering.com/bme",
+      "title": "SIMATS Engineering — Biomedical Engineering",
+      "campus": "SIMATS Engineering",
+      "category": "academics",
+      "type": "html"
+    },
+    {
+      "url": "https://simatsengineering.com/ece",
+      "title": "SIMATS Engineering — ECE Department",
+      "campus": "SIMATS Engineering",
+      "category": "academics",
+      "type": "html"
+    },
+    {
+      "url": "https://simatsengineering.com/infotech",
+      "title": "SIMATS Engineering — Information Technology",
+      "campus": "SIMATS Engineering",
+      "category": "academics",
+      "type": "html"
+    },
+    {
+      "url": "https://simatsengineering.com/centre-of-excellence",
+      "title": "SIMATS Engineering — Centre of Excellence",
+      "campus": "SIMATS Engineering",
+      "category": "academics",
+      "type": "html"
+    },
+    {
+      "url": "https://simatsengineering.com/placement",
+      "title": "SIMATS Engineering — Placement",
+      "campus": "SIMATS Engineering",
+      "category": "placements",
+      "type": "html"
+    },
+    {
+      "url": "https://simatsengineering.com/infrastructr",
+      "title": "SIMATS Engineering — Infrastructure (Hostel, Transport, SAIL, Sports)",
+      "campus": "SIMATS Engineering",
+      "category": "hostel",
+      "type": "html"
+    },
+    {
+      "url": "https://simatsengineering.com/contact-us",
+      "title": "SIMATS Engineering — Contact Us",
+      "campus": "SIMATS Engineering",
+      "category": "contacts",
+      "type": "html"
+    },
+    {
+      "url": "https://simatsengineering.com/eventssimats",
+      "title": "SIMATS Engineering — Events & Notices",
+      "campus": "SIMATS Engineering",
+      "category": "circulars",
+      "type": "html"
+    },
+    {
+      "url": "https://www.saveetha.com/aboutus",
+      "title": "SIMATS Deemed University — About Us",
+      "campus": "SIMATS Deemed University",
+      "category": "academics",
+      "type": "html"
+    },
+    {
+      "url": "https://www.saveetha.com/infrastructure",
+      "title": "SIMATS Deemed University — Infrastructure (Housing, Transport, Libraries)",
+      "campus": "SIMATS Deemed University",
+      "category": "transport",
+      "type": "html"
+    },
+    {
+      "url": "https://www.saveetha.com/integrated-library-management-system",
+      "title": "SIMATS — Integrated Library Management System (SAIL & SLRC)",
+      "campus": "SIMATS Deemed University",
+      "category": "library",
+      "type": "html"
+    },
+    {
+      "url": "https://www.saveetha.com/sports-and-cultural-facilities",
+      "title": "SIMATS — Sports, Hostel Rooms & Campus Facilities",
+      "campus": "SIMATS Deemed University",
+      "category": "hostel",
+      "type": "html"
+    },
+    {
+      "url": "https://www.saveetha.com/placement",
+      "title": "SIMATS Deemed University — Placement Portal",
+      "campus": "SIMATS Deemed University",
+      "category": "placements",
+      "type": "html"
+    },
+    {
+      "url": "https://www.saveetha.com/s/Graduation-Employment-Rate-1.pdf",
+      "title": "SIMATS — Graduation Employment Rate (PDF)",
+      "campus": "SIMATS Deemed University",
+      "category": "placements",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.saveetha.com/s/Median-salary.pdf",
+      "title": "SIMATS — Median Salary Report (PDF)",
+      "campus": "SIMATS Deemed University",
+      "category": "placements",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.saveetha.com/s/Top-Salary.pdf",
+      "title": "SIMATS — Top Salary Report (PDF)",
+      "campus": "SIMATS Deemed University",
+      "category": "placements",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.saveetha.com/s/Top-Employers.pdf",
+      "title": "SIMATS — Top Employers (PDF)",
+      "campus": "SIMATS Deemed University",
+      "category": "placements",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.saveetha.com/s/SIMATS-Anti-Ragging-Committee.pdf",
+      "title": "SIMATS — Anti-Ragging Committee (PDF)",
+      "campus": "SIMATS Deemed University",
+      "category": "circulars",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.saveetha.com/s/SIMATS-Grievance-Cell.pdf",
+      "title": "SIMATS — Grievance Redressal Cell (PDF)",
+      "campus": "SIMATS Deemed University",
+      "category": "contacts",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.saveetha.com/s/SIMATS-POSH-Committee.pdf",
+      "title": "SIMATS — POSH Committee (PDF)",
+      "campus": "SIMATS Deemed University",
+      "category": "circulars",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.saveetha.com/s/e-SANAD-Notification-48yb.pdf",
+      "title": "SIMATS — eSanad Certificate Verification Notification (PDF)",
+      "campus": "SIMATS Deemed University",
+      "category": "circulars",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.saveetha.com/s/guest-house-final.pdf",
+      "title": "SIMATS — Guest House Details (PDF)",
+      "campus": "SIMATS Deemed University",
+      "category": "hostel",
+      "type": "pdf"
+    }
+  ]
+}

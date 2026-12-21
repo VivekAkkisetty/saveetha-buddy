@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saveetha Buddy — Admin Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: "Instrument Sans", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen w-full flex overflow-hidden">
+    <!-- Same Enhanced Daylight SIMATS Engineering Campus Backdrop -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+      <img
+        src="../simats-campus-day.jpg"
+        alt="SIMATS Engineering circular white diamond-lattice building"
+        class="w-full h-full object-cover object-[50%_54%]"
+      >
+      <div class="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-slate-950/25"></div>
+    </div>
+
+    <!-- Admin Sidebar -->
+    <aside class="relative z-10 w-[252px] shrink-0 min-h-screen flex flex-col justify-between bg-white/85 backdrop-blur-2xl border-r border-white/70 p-gutter-md">
+      <div class="flex flex-col gap-gutter-md">
+        <!-- Brand Header: Strictly "Saveetha Buddy" -->
+        <div class="flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs">
+          <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center text-white shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+          </div>
+          <span class="font-headline text-[21px] font-bold tracking-tight text-light-on-surface leading-none">Saveetha Buddy</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-1">
+          <a href="#ingestion" class="flex items-center gap-2.5 px-3 py-2 rounded-md bg-light-primary text-white font-label text-label-lg shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            <span>Knowledge Ingestion</span>
+          </a>
+          <a href="#unanswered" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container/70">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+            <span>Unanswered Queue</span>
+          </a>
+          <a href="#feedback" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container/70">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">reviews</span>
+            <span>Feedback &amp; Audit</span>
+          </a>
+        </nav>
+      </div>
+
+      <a href="student-home-light.html" class="flex items-center gap-2 px-3 py-2 rounded-md text-light-on-surface font-label text-label-lg hover:bg-white/75 border border-light-outline-variant/40">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Back to Student Chat</span>
+      </a>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <main class="relative z-10 flex-1 flex flex-col gap-4 p-6 overflow-y-auto">
+      <header class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <h1 class="font-headline text-[28px] font-bold text-light-on-surface bg-white/90 backdrop-blur-xl px-4 py-1.5 rounded-xl border border-white/80 shadow-sm">Admin Knowledge &amp; Analytics</h1>
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-error-container/95 text-light-on-error-container font-label text-[12px] font-semibold border border-red-200">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">shield_person</span>
+            Admin-Only
+          </span>
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-tertiary-container/95 backdrop-blur-md border border-amber-200/80 shadow-sm">
+          <span class="material-symbols-outlined text-[15px] text-light-tertiary" aria-hidden="true">info</span>
+          <span class="font-label text-[12px] text-light-on-tertiary-container">Independent Prototype — Not an official university service</span>
+        </div>
+      </header>
+
+      <!-- Real-Aggregate Metrics (Labeled Demo Data) -->
+      <section class="grid grid-cols-4 gap-3.5">
+        <div class="rounded-xl bg-white/90 backdrop-blur-2xl border border-white/80 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-label text-[12px] text-light-on-surface-variant">Indexed Docs</span>
+            <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-[10.5px]">Demo Data</span>
+          </div>
+          <span class="font-headline text-[28px] font-bold text-light-on-surface tabular-nums">42</span>
+        </div>
+        <div class="rounded-xl bg-white/90 backdrop-blur-2xl border border-white/80 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-label text-[12px] text-light-on-surface-variant">Queries (24h)</span>
+            <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-[10.5px]">Demo Data</span>
+          </div>
+          <span class="font-headline text-[28px] font-bold text-light-on-surface tabular-nums">1,284</span>
+        </div>
+        <div class="rounded-xl bg-white/90 backdrop-blur-2xl border border-white/80 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-label text-[12px] text-light-on-surface-variant">Grounding</span>
+            <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-[10.5px]">Demo Data</span>
+          </div>
+          <span class="font-headline text-[28px] font-bold text-light-secondary tabular-nums">96.4%</span>
+        </div>
+        <div class="rounded-xl bg-white/90 backdrop-blur-2xl border border-white/80 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-label text-[12px] text-light-on-surface-variant">Unanswered</span>
+            <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-[10.5px]">Demo Data</span>
+          </div>
+          <span class="font-headline text-[28px] font-bold text-light-primary tabular-nums">7</span>
+        </div>
+      </section>
+
+      <!-- Upload & URL Ingestion -->
+      <section class="grid grid-cols-3 gap-3.5">
+        <div class="col-span-2 rounded-xl bg-white/90 backdrop-blur-2xl border-2 border-dashed border-light-primary/60 p-4 flex items-center justify-between gap-4 shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-lg bg-light-surface-container flex items-center justify-center text-light-primary shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud_upload</span>
+            </div>
+            <div>
+              <h2 class="font-title text-[15px] font-semibold text-light-on-surface">Approved Document Upload (PDF)</h2>
+              <p class="font-body text-[13px] text-light-on-surface-variant">Drop verified university circulars or handbooks for SHA-256 duplicate check and chunking.</p>
+            </div>
+          </div>
+          <button type="button" class="shrink-0 px-4 py-2 rounded-md bg-light-primary text-white font-label text-label-lg hover:bg-light-primary-container shadow-sm">Select PDF</button>
+        </div>
+
+        <form class="rounded-xl bg-white/90 backdrop-blur-2xl border border-white/80 p-4 flex flex-col justify-center gap-2 shadow-sm">
+          <label for="url-ingest" class="font-label text-[12px] font-semibold text-light-on-surface">Ingest Approved Public URL</label>
+          <div class="flex gap-2">
+            <input id="url-ingest" type="url" placeholder="https://www.saveetha.com/..." class="flex-1 min-w-0 rounded-md border border-light-outline-variant bg-white px-2.5 py-1.5 font-body text-[13px] text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <button type="button" class="shrink-0 px-3 py-1.5 rounded-md bg-light-secondary text-white font-label text-[13px] font-semibold">Ingest</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Ingestion Status Table -->
+      <section class="rounded-xl bg-white/90 backdrop-blur-2xl border border-white/80 overflow-hidden shadow-md">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-light-outline-variant/50">
+          <h2 class="font-title text-[16px] font-semibold text-light-on-surface">Ingestion Status Table</h2>
+          <span class="font-label text-[12px] text-light-on-surface-variant">3 sample entries · Demo Data</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant/60 font-label text-[12px] text-light-on-surface-variant bg-light-surface-container-low/50">
+                <th class="px-4 py-2.5 font-semibold">Document</th>
+                <th class="px-4 py-2.5 font-semibold">Campus</th>
+                <th class="px-4 py-2.5 font-semibold">Category</th>
+                <th class="px-4 py-2.5 font-semibold">Hash / Duplicate Check</th>
+                <th class="px-4 py-2.5 font-semibold">Status</th>
+                <th class="px-4 py-2.5 font-semibold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="font-body text-[13.5px] divide-y divide-light-outline-variant/40">
+              <tr>
+                <td class="px-4 py-2.5 font-medium text-light-on-surface">SIMATS_Hostel_Handbook_2026.pdf</td>
+                <td class="px-4 py-2.5 text-light-on-surface-variant">Thandalam</td>
+                <td class="px-4 py-2.5 text-light-on-surface-variant">Hostel</td>
+                <td class="px-4 py-2.5 font-mono text-[12px] text-light-on-surface-variant">sha256:9f4a…c21e · Unique</td>
+                <td class="px-4 py-2.5"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-[11px] font-semibold">Indexed</span></td>
+                <td class="px-4 py-2.5 text-right whitespace-nowrap">
+                  <button type="button" class="text-light-primary font-label text-[12px] font-semibold hover:underline mr-2.5">Reindex</button>
+                  <button type="button" class="text-light-error font-label text-[12px] font-semibold hover:underline">Remove</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-medium text-light-on-surface">Transport_Routes_Chennai_2026.pdf</td>
+                <td class="px-4 py-2.5 text-light-on-surface-variant">All Campuses</td>
+                <td class="px-4 py-2.5 text-light-on-surface-variant">Transport</td>
+                <td class="px-4 py-2.5 font-mono text-[12px] text-light-on-surface-variant">sha256:3b81…a09d · Unique</td>
+                <td class="px-4 py-2.5"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-[11px] font-semibold">Indexed</span></td>
+                <td class="px-4 py-2.5 text-right whitespace-nowrap">
+                  <button type="button" class="text-light-primary font-label text-[12px] font-semibold hover:underline mr-2.5">Reindex</button>
+                  <button type="button" class="text-light-error font-label text-[12px] font-semibold hover:underline">Remove</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-medium text-light-on-surface">BTech_Admissions_2026_v2.pdf</td>
+                <td class="px-4 py-2.5 text-light-on-surface-variant">Thandalam</td>
+                <td class="px-4 py-2.5 text-light-on-surface-variant">Admissions</td>
+                <td class="px-4 py-2.5 font-mono text-[12px] text-light-tertiary">sha256:7c12…e44b · Duplicate Blocked</td>
+                <td class="px-4 py-2.5"><span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-[11px] font-semibold">Skipped</span></td>
+                <td class="px-4 py-2.5 text-right whitespace-nowrap">
+                  <button type="button" class="text-light-primary font-label text-[12px] font-semibold hover:underline mr-2.5">Reindex</button>
+                  <button type="button" class="text-light-error font-label text-[12px] font-semibold hover:underline">Remove</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Bottom Row: Unanswered Queue & Audit Chart -->
+      <section class="grid grid-cols-2 gap-3.5">
+        <div class="rounded-xl bg-white/90 backdrop-blur-2xl border border-white/80 p-4 shadow-sm flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-[15px] font-semibold text-light-on-surface">Unanswered Questions &amp; Feedback</h2>
+            <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-[10.5px]">Demo Data</span>
+          </div>
+          <div class="flex items-center justify-between text-[13px] py-1.5 border-b border-light-outline-variant/40">
+            <span class="text-light-on-surface">&ldquo;Weekend shuttle to Koyambedu?&rdquo; (Telugu)</span>
+            <span class="font-label text-[11.5px] font-semibold text-light-tertiary">Needs Circular</span>
+          </div>
+          <div class="flex items-center justify-between text-[13px] py-1.5">
+            <span class="text-light-on-surface">&ldquo;Hostel AC repair SLA&rdquo; (Tamil + English)</span>
+            <span class="font-label text-[11.5px] font-semibold text-light-secondary">Thumbs Up · 98%</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-white/90 backdrop-blur-2xl border border-white/80 p-4 shadow-sm flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-[15px] font-semibold text-light-on-surface">Query Volume &amp; Audit Log</h2>
+            <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-[10.5px]">Demo Data</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2 text-[12px]">
+              <span class="w-16 text-light-on-surface-variant">Transport</span>
+              <div class="flex-1 h-2.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full w-4/5 bg-light-primary rounded-full"></div></div>
+              <span class="font-mono w-8 text-right tabular-nums">412</span>
+            </div>
+            <div class="flex items-center gap-2 text-[12px]">
+              <span class="w-16 text-light-on-surface-variant">Hostel</span>
+              <div class="flex-1 h-2.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full w-3/5 bg-light-secondary rounded-full"></div></div>
+              <span class="font-mono w-8 text-right tabular-nums">318</span>
+            </div>
+          </div>
+          <div class="font-mono text-[11px] text-light-on-surface-variant pt-1.5 border-t border-light-outline-variant/40">
+            AUDIT 10:15 · admin@demo · Reindexed SIMATS_Hostel_Handbook_2026.pdf
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

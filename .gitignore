@@ -1,0 +1,29 @@
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+npm-debug.log*
+
+# Raw downloaded binaries / temp media / local embedded DBs
+data/raw/*.pdf
+data/raw/*.html
+data/qdrant_local/
+data/app_state.db*
+tmp/
+.DS_Store

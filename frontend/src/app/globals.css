@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-afacad-flux: "Afacad Flux";
+  --font-instrument-sans: "Instrument Sans";
+  --font-source-code-pro: "Source Code Pro";
+  --font-noto-tamil: "Noto Sans Tamil";
+  --font-noto-telugu: "Noto Sans Telugu";
+  --font-noto-devanagari: "Noto Sans Devanagari";
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+}
